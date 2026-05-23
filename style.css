@@ -1,0 +1,821 @@
+:root {
+  --primary-blue: #3247FF;
+  --dark-blue: #0A194E;
+  --light-blue-bg: #F4F7FF;
+  --text-dark: #1F2937;
+  --text-gray: #6B7280;
+  --border-color: #E5E7EB;
+  --white: #FFFFFF;
+  --red-tag: #E02424;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Prompt", sans-serif;
+}
+
+body {
+  color: var(--text-dark);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- Buttons --- */
+.btn-primary {
+  display: inline-block;
+  background: var(--primary-blue);
+  color: var(--white);
+  padding: 12px 28px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 500;
+  box-shadow: 0 4px 15px rgba(50, 71, 255, 0.3);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.btn-primary:hover {
+  background: #2535d1;
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(50, 71, 255, 0.5);
+}
+.btn-primary.small {
+  padding: 8px 20px;
+  font-size: 0.9rem;
+}
+
+/* --- Top Bar --- */
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+  padding: 8px 0;
+  font-size: 0.85rem;
+  color: var(--text-gray);
+}
+.top-left, .top-right {
+  display: flex; align-items: center; gap: 10px;
+}
+.theme-switch, .lang-switch {
+  display: flex; align-items: center; gap: 5px;
+}
+.theme-btn {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 1px solid #ccc; cursor: pointer; transition: transform 0.2s ease;
+}
+.theme-btn:hover { transform: scale(1.2); }
+.theme-btn.dark { background: #333; }
+.theme-btn.light { background: #fff; }
+.theme-btn.yellow { background: #FFD700; border-color: #e6c200; }
+.font-btn {
+  background: none; border: none; font-weight: 500; cursor: pointer; color: var(--text-gray); transition: color 0.2s;
+}
+.font-btn:hover { color: var(--primary-blue); }
+.font-btn.active { color: var(--primary-blue); font-weight: 700; }
+.lang-btn {
+  background: none; border: none; font-weight: 500; cursor: pointer; color: var(--text-gray); transition: color 0.2s;
+}
+.lang-btn:hover { color: var(--primary-blue); }
+.lang-btn.active { color: var(--primary-blue); font-weight: 700; }
+
+/* --- STICKY MENU --- */
+.header {
+  background: var(--white); position: relative; z-index: 1000;
+}
+.main-nav {
+  background: var(--white); border-bottom: 1px solid var(--border-color);
+  position: sticky; top: 0; z-index: 999; transition: all 0.3s ease;
+}
+.main-nav.is-sticky {
+  box-shadow: 0 10px 25px rgba(10, 25, 78, 0.08);
+  border-bottom: 1px solid transparent; padding: 5px 0;
+}
+.nav-container {
+  display: flex; justify-content: space-between; align-items: center; padding: 15px 0;
+  flex-wrap: wrap; /* 🌟 เพิ่มเพื่อป้องกันเมนูหายเมื่อจอเล็ก */
+  gap: 15px; /* เพิ่มระยะห่างเวลายกขึ้นบรรทัดใหม่ */
+}
+.logo-area { display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0; } /* 🌟 ป้องกันโลโก้หดตัว */
+.logo-area img { width: 50px; transition: transform 0.3s ease; }
+.logo-area:hover img { transform: scale(1.05) rotate(-5deg); }
+.logo-area .org-name { font-weight: 700; color: var(--red-tag); font-size: 1.2rem;}
+
+.nav-links { 
+  list-style: none; display: flex; gap: 15px; /* ลดช่องว่างลงนิดนึง */
+  flex-wrap: wrap; justify-content: center; /* 🌟 ให้เมนูปัดตกบรรทัดใหม่ได้ถ้าไม่พอ */
+}
+.nav-links a {
+  text-decoration: none; color: var(--text-dark); font-weight: 500; font-size: 0.95rem; 
+  position: relative; padding-bottom: 5px; transition: color 0.3s ease;
+  white-space: nowrap; /* 🌟 ป้องกันคำฉีกครึ่งบรรทัด */
+}
+.nav-links a::after {
+  content: ''; position: absolute; width: 0; height: 2px;
+  bottom: 0; left: 0; background-color: var(--primary-blue);
+  transition: width 0.3s ease; border-radius: 2px;
+}
+.nav-links a:hover { color: var(--primary-blue); }
+.nav-links a:hover::after { width: 100%; }
+
+.search-icon { flex-shrink: 0; } /* 🌟 ป้องกันไอคอนค้นหาหดตัว */
+.search-icon img { transition: transform 0.3s; cursor: pointer; }
+.search-icon:hover img { transform: scale(1.15); filter: brightness(0.8); }
+
+/* --- Hero Section --- */
+.hero-slider {
+  background: linear-gradient(135deg, #EBF1FF 0%, #FFFFFF 40%, #D2E3FC 100%);
+  padding: 80px 0 60px; position: relative; overflow: hidden;
+}
+.slide {
+  position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 40px;
+}
+.hero-content { flex: 1 1 500px; }
+.hero-content h1 { font-size: 3.2rem; font-weight: 700; color: var(--dark-blue); line-height: 1.2; margin-bottom: 10px; }
+.hero-subtitle { font-size: 1.4rem; font-weight: 600; color: var(--primary-blue); margin-bottom: 15px; }
+.hero-content p { font-size: 1.1rem; color: var(--text-gray); margin-bottom: 30px; line-height: 1.6; }
+
+.hero-visual { flex: 1 1 400px; display: flex; justify-content: flex-end; }
+.main-hero-img {
+  width: 100%; max-width: 500px; height: auto; object-fit: cover; border-radius: 24px;
+  box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.7), 0 20px 40px rgba(0, 0, 0, 0.1);
+  animation: floatHero 6s ease-in-out infinite;
+}
+@keyframes floatHero {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+.dots { 
+  position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; gap: 15px; margin-top: 50px; 
+}
+.dot { width: 35px; height: 6px; background: #CBD5E1; border-radius: 10px; cursor: pointer; transition: all 0.3s ease; }
+.dot:hover { background: #94a3b8; }
+.dot.active { background: var(--primary-blue); width: 45px; }
+.nav-arrow { background: none; border: none; font-size: 1.5rem; color: var(--primary-blue); cursor: pointer; transition: transform 0.2s;}
+.nav-arrow:hover { transform: scale(1.3); }
+
+/* --- Announcements (อัปเดตพื้นหลัง Grid และ Capsule Tabs) --- */
+.announcement { 
+  position: relative; padding: 80px 0; text-align: center; background-color: var(--white); overflow: hidden;
+}
+.announce-bg-grid {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(50, 71, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(50, 71, 255, 0.04) 1px, transparent 1px);
+  z-index: 0;
+}
+.relative-z { position: relative; z-index: 1; }
+.announcement h2 { font-size: 2.4rem; color: var(--dark-blue); margin-bottom: 30px; font-weight: 600;}
+
+.tabs-wrapper { display: flex; justify-content: center; margin-bottom: 40px; }
+.tabs-pill { display: inline-flex; background: #EEF2FF; border-radius: 50px; padding: 6px; }
+.tab-btn {
+  background: transparent; border: none; color: #2b529f; padding: 10px 28px; 
+  border-radius: 50px; font-size: 1rem; font-weight: 500; cursor: pointer; transition: all 0.3s ease;
+}
+.tab-btn:hover { color: var(--primary-blue); }
+.tab-btn.active { 
+  background: #2C5282; color: var(--white); box-shadow: 0 4px 10px rgba(44, 82, 130, 0.2);
+}
+
+.tab-content { display: none; animation: fadeIn 0.5s ease; }
+.tab-content.active { display: block; }
+
+.announce-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: left; margin-bottom: 40px;
+}
+.announce-card {
+  background: var(--white); border: 1px solid #C2D6FF; border-radius: 12px; padding: 24px; 
+  display: flex; justify-content: space-between; align-items: center; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+}
+.announce-card:hover { border-color: var(--primary-blue); box-shadow: 0 10px 25px rgba(50, 71, 255, 0.08); transform: translateY(-3px); }
+.announce-text { flex: 1; padding-right: 15px; }
+.announce-text h3 { 
+  font-size: 1.05rem; color: var(--dark-blue); margin-bottom: 10px; line-height: 1.5; font-weight: 500;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.announce-text .date { font-size: 0.85rem; color: var(--text-gray); }
+
+.announce-actions { display: flex; align-items: center; gap: 12px; }
+.btn-dl {
+  width: 44px; height: 44px; background: #EEF2FF; color: var(--primary-blue); border: none;
+  border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease;
+}
+.btn-dl:hover { background: var(--primary-blue); color: var(--white); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(50, 71, 255, 0.2); }
+.btn-more { background: transparent; border: none; color: var(--primary-blue); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 5px; transition: all 0.3s ease; }
+.btn-more:hover { color: var(--dark-blue); transform: scale(1.1); }
+.center-btn-wrapper { text-align: center; margin-top: 10px; }
+
+/* --- Role Based --- */
+.role-based { 
+  padding: 80px 0; 
+  text-align: left; /* เปลี่ยนหัวข้อให้ชิดซ้าย */
+  
+  /* พื้นหลังไล่สี ฟ้าอ่อนมุมซ้ายบน ไปส้มอมชมพูมุมขวาล่าง */
+  background: linear-gradient(135deg, #E6F0FA 0%, #FFFFFF 40%, #FDF0E6 100%);
+}
+
+.role-based .container h2 { 
+  font-size: 2.2rem; 
+  color: var(--dark-blue); 
+  margin-bottom: 40px; 
+  font-weight: 600;
+}
+
+.role-grid { 
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 30px; 
+}
+
+.role-box { 
+  position: relative; 
+  height: 480px; /* เพิ่มความสูงการ์ดให้เรียวยาวขึ้น */
+  border-radius: 16px; 
+  overflow: hidden; 
+  cursor: pointer; 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08); /* เงาให้การ์ดดูลอย */
+}
+
+.role-bg { 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+  transition: transform 0.6s ease; 
+}
+
+.role-box:hover .role-bg { 
+  transform: scale(1.05); 
+}
+
+/* กล่องข้อความด้านล่าง */
+.role-overlay {
+  position: absolute; 
+  bottom: 20px; 
+  left: 20px; 
+  width: calc(100% - 40px); 
+  padding: 15px 25px;
+  border-radius: 12px;
+  
+  /* สีน้ำเงินเข้มแบบโปร่งแสง */
+  background: rgba(22, 70, 115, 0.85); 
+  backdrop-filter: blur(8px); 
+  border: 1px solid rgba(255, 255, 255, 0.3); /* กรอบขาวบางๆ */
+  
+  color: var(--white); 
+  display: flex; 
+  align-items: center; 
+  transition: all 0.4s ease;
+}
+
+/* กล่องที่สอง: สีน้ำเงินอ่อน */
+.role-overlay.blue { 
+  background: rgba(94, 156, 196, 0.85); 
+}
+
+/* กล่องที่สาม: สีเหลือง/ทอง */
+.role-overlay.yellow { 
+  background: rgba(200, 160, 50, 0.85); 
+}
+
+/* ไอคอนสีขาวในวงกลม */
+.icon-circle { 
+  width: 44px;
+  height: 44px;
+  background-color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  transition: transform 0.3s ease;
+}
+.role-box:hover .icon-circle {
+  transform: scale(1.1);
+}
+
+.role-overlay h3 { 
+  font-size: 1.15rem; 
+  font-weight: 500; 
+  flex-grow: 1; /* ดันลูกศรไปชิดขวา */
+  margin: 0;
+}
+
+.arrow-link { 
+  color: var(--white); 
+  text-decoration: none; 
+  font-size: 1.2rem; 
+  transition: transform 0.3s ease; 
+}
+
+.role-box:hover .arrow-link { 
+  transform: translateX(8px); 
+}
+
+/* --- System Section --- */
+.system-section { display: flex; align-items: center; gap: 50px; padding: 80px 0; }
+.sys-content { flex: 1; }
+.sys-content .tag { color: var(--red-tag); font-weight: 600; font-size: 0.9rem; margin-bottom: 10px; display: block;}
+.sys-content h2 { font-size: 2.2rem; color: var(--dark-blue); line-height: 1.3; margin-bottom: 15px;}
+.sys-content p { color: var(--text-gray); margin-bottom: 30px; }
+.sys-list { display: flex; flex-direction: column; gap: 10px; }
+.sys-item { 
+  display: flex; align-items: flex-start; gap: 15px; padding: 15px; border-radius: 12px; transition: all 0.3s ease; cursor: pointer; border: 1px solid transparent;
+}
+.sys-item:hover { background: #f8fafc; border-color: #E5E7EB; transform: translateX(10px); }
+.sys-icon { 
+  width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+}
+.sys-item:hover .sys-icon { transform: scale(1.15) rotate(10deg); }
+.sys-icon.yellow { background: #FEF3C7; color: #D97706; }
+.sys-icon.cyan { background: #CCFBF1; color: #0D9488; }
+.sys-icon.orange { background: #FFEDD5; color: #EA580C; }
+.sys-item h4 { color: var(--dark-blue); font-size: 1.1rem; transition: color 0.3s;}
+.sys-item:hover h4 { color: var(--primary-blue); }
+.sys-item p { margin-bottom: 0; font-size: 0.9rem; }
+.sys-image { flex: 1; text-align: right; }
+.sys-image img { width: 100%; max-width: 550px; transition: transform 0.5s; }
+.sys-image:hover img { transform: scale(1.03); }
+
+/* --- News Section --- */
+.news { padding: 80px 0; }
+.section-header h2 { font-size: 2rem; color: var(--dark-blue); margin-bottom: 30px; }
+.news-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.news-card { 
+  background: var(--white); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-color); transition: all 0.3s ease; position: relative; cursor: pointer;
+}
+.news-card:hover { box-shadow: 0 15px 30px rgba(0,0,0,0.1); transform: translateY(-6px); border-color: var(--primary-blue); }
+.news-card img { transition: transform 0.5s ease; }
+.news-card:hover img { transform: scale(1.08); }
+.main-news { display: flex; flex-direction: column; }
+.main-news .img-wrapper { overflow: hidden; height: 350px; } 
+.main-news img { width: 100%; height: 100%; object-fit: cover; }
+.tag-float { 
+  position: absolute; top: 20px; left: 20px; background: var(--white); padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; color: var(--primary-blue); z-index: 2;
+}
+.main-news .news-content { padding: 25px; }
+.main-news h3 { font-size: 1.5rem; color: var(--dark-blue); margin: 10px 0; transition: color 0.3s;}
+.news-card:hover h3 { color: var(--primary-blue); }
+.sub-news-list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.sub-news { display: flex; flex-direction: column; }
+.sub-news .img-wrapper { overflow: hidden; height: 160px; }
+.sub-news img { width: 100%; height: 100%; object-fit: cover; }
+.sub-news .news-content { padding: 15px; }
+.sub-news .tag { background: #FEF2F2; color: var(--red-tag); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; margin-right: 5px;}
+.news-content .date { font-size: 0.85rem; color: var(--text-gray); }
+.sub-news h3 { font-size: 1rem; color: var(--dark-blue); margin-top: 8px; line-height: 1.4; transition: color 0.3s;}
+
+/* --- Gallery Section (Infinite Scroll Loop) --- */
+.gallery { 
+  padding: 80px 0; 
+  background-color: var(--white);
+  /* ซ่อนส่วนที่ทะลุขอบจอ */
+  overflow: hidden; 
+}
+
+.gallery .section-header h2 { 
+  font-size: 2.2rem; 
+  color: var(--dark-blue); 
+  margin-bottom: 30px; 
+  font-weight: 600;
+}
+
+/* คอนเทนเนอร์หลักที่ขยายเต็มความกว้างจอ (Full Width) */
+.gallery-marquee-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* ระยะห่างระหว่างแถวบน-แถวล่าง */
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+/* ลู่วิ่งของภาพ (Track) */
+.gallery-track {
+  display: flex;
+  width: max-content;
+  /* เรียกใช้อนิเมชันเลื่อนซ้าย ความเร็ว 35 วินาทีต่อรอบ */
+  animation: scrollGallery 35s linear infinite;
+}
+
+/* ลู่วิ่งแถวล่างให้วิ่งช้ากว่านิดนึง (40 วิ) ภาพจะได้ไม่ตรงกันเป๊ะ */
+.gallery-track.track-slow {
+  animation: scrollGallery 40s linear infinite;
+}
+
+/* UX ที่ดี: เมื่อเอาเมาส์ไปชี้ภาพ ให้หยุดเลื่อนชั่วคราว */
+.gallery-track:hover {
+  animation-play-state: paused;
+}
+
+/* กลุ่มภาพชุดที่ 1 และ 2 */
+.gallery-set {
+  display: flex;
+  gap: 20px;
+  padding-right: 20px; /* รองรับระยะห่างระหว่างชุด 1 และชุด 2 ให้ Loop เนียนเป๊ะ */
+}
+
+.gallery-item {
+  flex-shrink: 0;
+}
+
+.gallery-item img { 
+  height: 220px; 
+  width: 300px; /* ความกว้างมาตรฐาน */
+  object-fit: cover; 
+  border-radius: 16px; /* ขอบโค้งมนตามรูป */
+  transition: transform 0.4s ease, filter 0.4s ease, box-shadow 0.4s ease; 
+  cursor: pointer; 
+  filter: brightness(0.95);
+}
+
+/* คลาสพิเศษสำหรับรูปที่อยากให้กว้างกว่าปกติ (เหมือนในรูปต้นฉบับ) */
+.gallery-item.wide img {
+  width: 450px;
+}
+
+/* Hover Effect: ซูมเข้าและสว่างขึ้น */
+.gallery-item img:hover { 
+  transform: scale(1.03); 
+  filter: brightness(1.05); 
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+/* อนิเมชันเลื่อนไปทางซ้าย */
+@keyframes scrollGallery {
+  0% { transform: translateX(0); }
+  /* เลื่อนไป -50% ซึ่งจะพอดีกับรอยต่อระหว่างชุดที่ 1 และชุดที่ 2 แบบไร้รอยต่อ */
+  100% { transform: translateX(-50%); }
+}
+
+/* Responsive สำหรับมือถือ */
+@media (max-width: 992px) {
+  .gallery-item img { height: 160px; width: 220px; }
+  .gallery-item.wide img { width: 320px; }
+  .gallery-track { animation-duration: 25s; }
+  .gallery-track.track-slow { animation-duration: 30s; }
+}
+/* --- Jobs Section --- */
+.jobs { padding: 80px 0; }
+.jobs-layout { display: flex; gap: 40px; }
+.jobs-left { flex: 1; }
+.jobs-left .text-red { color: var(--red-tag); font-weight: 600; }
+.jobs-left h2 { font-size: 2.2rem; color: var(--dark-blue); margin: 10px 0 20px; line-height: 1.3;}
+.jobs-main-img { width: 100%; border-radius: 16px; object-fit: cover; height: 300px; transition: transform 0.5s ease; cursor: pointer;}
+.jobs-main-img:hover { transform: scale(1.03); box-shadow: 0 10px 25px rgba(0,0,0,0.15);}
+.jobs-right { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.jobs-desc { font-size: 1.1rem; color: var(--text-gray); margin-bottom: 20px; }
+.mb-4 { margin-bottom: 30px; align-self: flex-start; }
+.job-item {
+  display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 20px 10px; border-bottom: 1px solid var(--border-color); border-left: 3px solid transparent; transition: all 0.3s ease;
+}
+.job-item:hover { background: #f8fafc; border-left-color: var(--primary-blue); border-bottom-color: transparent; border-radius: 6px; transform: translateX(5px); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+.job-item h4 { color: var(--dark-blue); font-size: 1.1rem; margin-bottom: 5px; transition: color 0.3s;}
+.job-item:hover h4 { color: var(--primary-blue); }
+.job-item .date { font-size: 0.85rem; color: var(--text-gray); }
+.arrow-btn { color: var(--primary-blue); font-size: 1.5rem; text-decoration: none; transition: transform 0.3s ease, color 0.3s; }
+.job-item:hover .arrow-btn { transform: translateX(8px); color: var(--red-tag); }
+
+/* --- Footer --- */
+.footer { 
+  background-color: var(--dark-blue); 
+  /* ดึงรูปภาพแบคกราวน์มาใช้ */
+  background-image: url('images/Footer.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  color: var(--white); 
+  padding: 80px 0 0px; 
+  margin-top: 60px; 
+}
+
+.footer-grid { 
+  display: grid; 
+  /* ปรับสัดส่วนคอลัมน์ใหม่ให้พอดีกับเนื้อหา */
+  grid-template-columns: 2.2fr 1.2fr 1.5fr 1.2fr; 
+  gap: 40px; 
+  padding-bottom: 50px; 
+}
+
+.footer-logo-area { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.footer-logo { width: 180px; height: auto; }
+
+.org-fullname { color: var(--white); font-size: 1.1rem; font-weight: 500; margin-bottom: 15px; line-height: 1.5; }
+.org-address { color: #D1D5DB; font-size: 0.95rem; line-height: 1.6; margin-bottom: 25px; }
+
+/* ไอคอนการติดต่อ */
+.org-contact-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #D1D5DB;
+  font-size: 0.95rem;
+}
+.contact-item svg {
+  color: var(--white); 
+  flex-shrink: 0;
+}
+
+.footer-col h4 { 
+  font-size: 1.2rem; 
+  font-weight: 600; 
+  color: var(--white); 
+  margin-bottom: 25px; 
+  position: relative; 
+  padding-bottom: 10px; 
+}
+
+/* เส้นขีดใต้หัวข้อ */
+.footer-col h4::after { 
+  content: ''; 
+  position: absolute; 
+  bottom: 0; left: 0; 
+  width: 40px; 
+  height: 3px; 
+  background: #E02424; /* เส้นสีแดงตาม Branding */
+  border-radius: 2px; 
+}
+
+.footer-links-list { list-style: none; }
+/* เพิ่ม Spacing ช่องไฟของแต่ละเมนูให้ห่างกันชัดเจนขึ้น */
+.footer-links-list li { margin-bottom: 15px; } 
+
+.footer-links-list a {
+  color: #D1D5DB; 
+  text-decoration: none; 
+  font-size: 0.95rem; 
+  transition: all 0.3s ease; 
+  display: inline-flex; 
+  align-items: center;
+}
+.footer-links-list a:hover { color: var(--white); transform: translateX(5px); }
+
+/* โซเชียลมีเดีย */
+.social-block { margin-top: 40px; }
+.social-block h5 { font-size: 1.05rem; font-weight: 500; color: var(--white); margin-bottom: 15px; }
+.social-links { display: flex; gap: 15px; }
+.social-icon {
+  width: 40px; height: 40px; 
+  background: rgba(255, 255, 255, 0.1); 
+  color: var(--white); 
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; text-decoration: none; 
+  transition: all 0.3s ease;
+}
+.social-icon:hover { 
+  background: var(--primary-blue); 
+  transform: translateY(-5px) scale(1.1); 
+  box-shadow: 0 5px 15px rgba(50, 71, 255, 0.5); 
+}
+
+/* แถบลิขสิทธิ์ล่างสุด */
+.footer-bottom { 
+  background: rgba(6, 15, 53, 0.8); 
+  padding: 25px 0; 
+  border-top: 1px solid rgba(255, 255, 255, 0.1); 
+}
+.footer-bottom-flex { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  flex-wrap: wrap; 
+  gap: 15px; 
+  color: #9CA3AF; 
+  font-size: 0.85rem; 
+}
+.footer-bottom-links {
+  display: flex;
+  gap: 20px;
+}
+.footer-bottom-links a { 
+  color: #9CA3AF; 
+  text-decoration: none; 
+  transition: color 0.3s; 
+}
+.footer-bottom-links a:hover { color: var(--white); }
+
+/* Responsive สำหรับมือถือ */
+@media (max-width: 992px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom-flex { flex-direction: column; text-align: center; }
+  .footer-bottom-links { flex-wrap: wrap; justify-content: center; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive เผื่อหน้าจอมือถือ */
+@media (max-width: 992px) {
+  .role-grid, .news-layout, .jobs-layout { grid-template-columns: 1fr; flex-direction: column; }
+  .announce-grid { grid-template-columns: 1fr; }
+  .tabs-pill { flex-direction: column; border-radius: 12px; }
+  .tab-btn { border-radius: 8px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .footer-bottom-flex { flex-direction: column; text-align: center; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .system-section { flex-direction: column; }
+  .main-hero-img { max-width: 100%; }
+  .hero-content h1 { font-size: 2.4rem; }
+  .hero-subtitle { font-size: 1.2rem; }
+}
+
+/* --- Multimedia Section (Drag to Scroll) --- */
+.multimedia {
+  padding: 80px 0;
+  background-color: #F8F9FB; /* สีพื้นหลังเทาอ่อนๆ ตามรูป */
+  overflow: hidden;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.multimedia .section-header h2 {
+  font-size: 2.2rem;
+  color: var(--dark-blue);
+  font-weight: 600;
+  margin: 0;
+}
+
+/* ลู่วิ่งของสไลด์ */
+.media-carousel {
+  display: flex;
+  gap: 25px; 
+  overflow-x: auto; 
+  scroll-behavior: smooth;
+  padding-bottom: 20px;
+  cursor: grab; 
+  -webkit-overflow-scrolling: touch; 
+}
+
+/* ซ่อน Scrollbar ให้ดูสะอาดตา */
+.media-carousel::-webkit-scrollbar { display: none; }
+.media-carousel { -ms-overflow-style: none; scrollbar-width: none; }
+.media-carousel:active { cursor: grabbing; }
+
+.media-card {
+  flex: 0 0 38%; 
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  /* ป้องกันการคลุมดำข้อความและรูปภาพ */
+  user-select: none; 
+  -webkit-user-select: none;
+  -moz-user-select: none;
+}
+
+.media-img-wrapper img {
+  display: block; 
+  width: 100%;
+  aspect-ratio: 16 / 10; 
+  object-fit: cover;
+  border: none;
+  transition: transform 0.4s ease;
+  /* ปิดไม่ให้เบราว์เซอร์มองว่านี่คือรูปที่ลากไปวางที่อื่นได้ */
+  pointer-events: none; 
+  -webkit-user-drag: none; 
+}
+
+.media-card:hover .media-img-wrapper img {
+  transform: scale(1.05);
+}
+
+.media-info { padding: 0 5px; }
+.media-info .date { display: block; font-size: 0.85rem; color: var(--text-gray); margin-bottom: 8px; }
+.media-info h3 { 
+  font-size: 1.05rem; color: var(--dark-blue); line-height: 1.5; font-weight: 500;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; transition: color 0.3s ease; 
+}
+.media-card:hover .media-info h3 { color: var(--primary-blue); }
+
+/* Responsive เผื่อหน้าจอมือถือ/แท็บเล็ต */
+@media (max-width: 992px) {
+  .media-card { flex: 0 0 55%; } /* ให้เห็น 1 ใบครึ่ง */
+}
+@media (max-width: 768px) {
+  .media-card { flex: 0 0 85%; }
+}
+
+/* --- Gallery Modal (Lightbox) CSS --- */
+.gallery-modal {
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(10, 25, 78, 0.9); /* สีดำ/น้ำเงินเข้มโปร่งแสง */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+}
+
+.modal-content-wrapper {
+  position: relative;
+  max-width: 80%;
+  max-height: 80%;
+}
+
+.modal-content {
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  animation: zoomIn 0.3s ease;
+}
+
+.modal-close {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.modal-close:hover,
+.modal-close:focus {
+  color: var(--primary-blue);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@keyframes zoomIn {
+  from {transform: scale(0.9); opacity: 0;}
+  to {transform: scale(1); opacity: 1;}
+}
+/* ================================================== */
+/* --- แก้ปัญหาเมนูแสดงไม่ครบ สำหรับหน้าจอแต่ละขนาด --- */
+/* ================================================== */
+
+/* 1. สำหรับจอ Laptop หรือหน้าจอที่เล็กกว่า 1200px */
+@media (max-width: 1200px) {
+  .nav-links {
+    gap: 10px !important; /* ลดช่องว่างระหว่างเมนู */
+  }
+  .nav-links a {
+    font-size: 0.85rem !important; /* ลดขนาดตัวอักษรลงนิดนึงให้อัดเข้าแถวได้ */
+  }
+}
+
+/* 2. สำหรับจอ Tablet หรือหน้าจอที่เล็กกว่า 992px */
+@media (max-width: 992px) {
+  .nav-container {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    position: relative;
+  }
+  .logo-area {
+    margin-bottom: 10px;
+  }
+  .search-icon {
+    position: absolute;
+    right: 15px; /* ย้ายแว่นขยายไปไว้มุมขวา */
+    top: 25px;
+  }
+  .nav-links {
+    width: 100%; /* ให้เมนูใช้พื้นที่เต็ม 100% ในบรรทัดใหม่ */
+    justify-content: center !important;
+    gap: 12px !important;
+    margin-top: 10px;
+  }
+}
+
+/* 3. สำหรับจอมือถือ (Mobile) ให้เมนูเรียงลงมาเป็นแนวตั้ง */
+@media (max-width: 768px) {
+  .nav-links {
+    flex-direction: column; /* เปลี่ยนให้เรียงแนวตั้งแทน */
+    align-items: center;
+    gap: 15px !important;
+  }
+}

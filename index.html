@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONESQA Homepage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="main.js" defer></script>
+</head>
+
+<div id="galleryModal" class="gallery-modal" style="display: none;">
+  <span class="modal-close">&times;</span>
+  <div class="modal-content-wrapper">
+    <img class="modal-content" id="modalImage">
+    <div id="modalTitle" class="modal-title"></div>
+    <div id="modalDesc" class="modal-desc"></div>
+  </div>
+</div>
+
+<body>
+
+<header class="header">
+  <div class="top-bar-wrapper">
+      <div class="top-bar container">
+        <div class="top-left">
+          <span class="label-text">การแสดงผล</span>
+          <div class="theme-switch">
+            <button class="theme-btn dark" title="โหมดมืด"></button>
+            <button class="theme-btn light" title="โหมดสว่าง"></button>
+            <button class="theme-btn yellow" title="โหมดสีเหลือง"></button>
+          </div>
+          <span class="default-text">ค่าเริ่มต้น</span>
+        </div>
+        <div class="top-right">
+          <span class="label-text">ขนาดตัวอักษร</span>
+          <div class="font-switch">
+            <button class="font-btn small">ก-</button>
+            <button class="font-btn medium active">ก</button>
+            <button class="font-btn large">ก+</button>
+          </div>
+          <div class="divider"></div>
+          <div class="lang-switch">
+            <button class="lang-btn active">TH</button>
+            <span class="lang-divider">|</span>
+            <button class="lang-btn">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <nav class="main-nav">
+    <div class="nav-container container">
+      <div class="logo-area">
+        <img src="images/logo.svg" alt="ONESQA Logo" class="logo" />
+        <span class="org-name"></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#">เกี่ยวกับ สมศ.</a></li>
+        <li><a href="#">การประเมินภายนอก</a></li>
+        <li><a href="#">การบริหารงานและความโปร่งใส</a></li>
+        <li><a href="#">ข่าวสารกิจกรรม</a></li>
+        <li><a href="#">คลังความรู้</a></li>
+        <li><a href="#">E-Service</a></li>
+        <li><a href="#">ติดต่อเรา</a></li>
+      </ul>
+      <div class="search-icon">
+        <img src="images/search-icon.svg" alt="search" width="24" />
+      </div>
+    </div>
+  </nav>
+</header>
+
+<section class="hero-slider">
+  <div class="slides-container">
+    <div class="slide active container">
+      <div class="hero-content">
+        <h1>เชื่อมคุณภาพการศึกษา<br>สร้างอนาคตระดับโลก</h1>
+        <h3 class="hero-subtitle">ASEAN Quality Assurance Network</h3>
+        <p>ASEAN QUALITY ASSURANCE NETWORK<br>
+        (AQAN)เครือข่ายความร่วมมือด้านการประกันคุณภาพ<br>
+        การศึกษาเพื่อยกระดับคุณภาพการศึกษาในอาเซียนอย่างยั่งยืน<br>
+        และเป็นที่ยอมรับในระดับนานาชาติ</p>
+        <a href="#" class="btn-primary">AQAN →</a>
+      </div>
+      
+      <div class="hero-visual">
+        <img src="images/hero-photo.png" alt="AQAN Network" class="main-hero-img" />
+      </div>
+    </div>
+  </div>
+
+  <div class="dots">
+    <button class="nav-arrow prev">‹</button>
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <button class="nav-arrow next">›</button>
+  </div>
+</section>
+
+<section class="announcement">
+  <div class="announce-bg-grid"></div>
+
+  <div class="container relative-z">
+    <h2>ประกาศ</h2>
+
+    <div class="tabs-wrapper">
+      <div class="tabs-pill">
+        <button class="tab-btn active" data-tab="tab1">ประกาศจาก สมศ.</button>
+        <button class="tab-btn" data-tab="tab2">ประกาศจัดซื้อจัดจ้าง</button>
+        <button class="tab-btn" data-tab="tab3">ประกาศรับสมัครงาน</button>
+      </div>
+    </div>
+
+    <div class="tab-content active" id="tab1">
+      <div class="announce-grid">
+        
+        <div class="announce-card">
+          <div class="announce-text">
+            <h3>ประกาศที่ 401/2569:<br>รายชื่อสถานศึกษาระดับการศึกษาขั้น...</h3>
+            <span class="date">ปี 2569 • 18 เมษายน 2569</span>
+          </div>
+          <div class="announce-actions">
+            <button class="btn-dl" title="ดาวน์โหลดไฟล์">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </button>
+            <button class="btn-more" title="แจ้งไฟล์เสีย / ปัญหา">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5" cy="12" r="1"></circle>
+                <circle cx="12" cy="12" r="1"></circle>
+                <circle cx="19" cy="12" r="1"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="announce-card">
+          <div class="announce-text">
+            <h3>ประกาศที่ 501/2569: เรื่อง<br>รูปแบบและวิธีการลงพื้นที่ตรวจเยี่ยม (...</h3>
+            <span class="date">ปี 2569 • 18 เมษายน 2569</span>
+          </div>
+          <div class="announce-actions">
+            <button class="btn-dl" title="ดาวน์โหลดไฟล์">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </button>
+            <button class="btn-more" title="แจ้งไฟล์เสีย / ปัญหา">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5" cy="12" r="1"></circle>
+                <circle cx="12" cy="12" r="1"></circle>
+                <circle cx="19" cy="12" r="1"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="announce-card">
+          <div class="announce-text">
+            <h3>ประกาศที่ 130/2569 :<br>รูปแบบและวิธีการลงพื้นที่ตรวจเยี่ยมส...</h3>
+            <span class="date">ปี 2569 • 18 เมษายน 2569</span>
+          </div>
+          <div class="announce-actions">
+            <button class="btn-dl" title="ดาวน์โหลดไฟล์">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </button>
+            <button class="btn-more" title="แจ้งไฟล์เสีย / ปัญหา">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5" cy="12" r="1"></circle>
+                <circle cx="12" cy="12" r="1"></circle>
+                <circle cx="19" cy="12" r="1"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="announce-card">
+          <div class="announce-text">
+            <h3>ประกาศที่ 251/2567 :<br>การเสนอรายชื่อผู้สมควรได้รับการสรร...</h3>
+            <span class="date">ปี 2569 • 18 เมษายน 2569</span>
+          </div>
+          <div class="announce-actions">
+            <button class="btn-dl" title="ดาวน์โหลดไฟล์">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </button>
+            <button class="btn-more" title="แจ้งไฟล์เสีย / ปัญหา">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5" cy="12" r="1"></circle>
+                <circle cx="12" cy="12" r="1"></circle>
+                <circle cx="19" cy="12" r="1"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="announce-card">
+          <div class="announce-text">
+            <h3>ประกาศที่ 302/2568 :<br>มอบหมายงานให้หน่วยกำกับการประเมิ...</h3>
+            <span class="date">ปี 2569 • 18 เมษายน 2569</span>
+          </div>
+          <div class="announce-actions">
+            <button class="btn-dl" title="ดาวน์โหลดไฟล์">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </button>
+            <button class="btn-more" title="แจ้งไฟล์เสีย / ปัญหา">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5" cy="12" r="1"></circle>
+                <circle cx="12" cy="12" r="1"></circle>
+                <circle cx="19" cy="12" r="1"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="announce-card">
+          <div class="announce-text">
+            <h3>ประกาศที่ 132/2568 :<br>มอบหมายงานให้หน่วยกำกับการประเมิ...</h3>
+            <span class="date">ปี 2569 • 18 เมษายน 2569</span>
+          </div>
+          <div class="announce-actions">
+            <button class="btn-dl" title="ดาวน์โหลดไฟล์">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </button>
+            <button class="btn-more" title="แจ้งไฟล์เสีย / ปัญหา">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5" cy="12" r="1"></circle>
+                <circle cx="12" cy="12" r="1"></circle>
+                <circle cx="19" cy="12" r="1"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      </div> <div class="center-btn-wrapper">
+        <a href="#" class="btn-primary">ดูทั้งหมด →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="role-based">
+  <div class="container relative-z">
+    <h2>เลือกประเภทผู้ใช้งาน</h2>
+    
+    <div class="role-grid">
+      <div class="role-box">
+        <img src="images/user1.jpg" alt="ผู้ประเมินภายนอก" class="role-bg">
+        <div class="role-overlay">
+          <div class="icon-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--dark-blue)" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+          </div>
+          <h3>ผู้ประเมินภายนอก</h3>
+          <a href="#" class="arrow-link">→</a>
+        </div>
+      </div>
+
+      <div class="role-box">
+        <img src="images/user2.jpg" alt="สถานศึกษา" class="role-bg">
+        <div class="role-overlay blue">
+          <div class="icon-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--dark-blue)" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/>
+            </svg>
+          </div>
+          <h3>สถานศึกษา</h3>
+          <a href="#" class="arrow-link">→</a>
+        </div>
+      </div>
+
+      <div class="role-box">
+        <img src="images/user3.jpg" alt="ประชาชนทั่วไป" class="role-bg">
+        <div class="role-overlay yellow">
+          <div class="icon-circle">
+             <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--dark-blue)" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+          </div>
+          <h3>ประชาชนทั่วไป</h3>
+          <a href="#" class="arrow-link">→</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="system-section container">
+  <div class="sys-content">
+    <span class="tag">สร้างความแตกต่างกับ สมศ.</span>
+    <h2>เชื่อมต่อระบบคุณภาพ การประเมิน<br>และฐานข้อมูลต่างๆ ของ สมศ.</h2>
+    <p>ระบบประเมินคุณภาพอัตโนมัติ (Automated QA) และศูนย์ช่วยเหลือ</p>
+    
+    <div class="sys-list">
+      <div class="sys-item">
+        <div class="sys-icon yellow">💻</div>
+        <div>
+          <h4>ระบบประเมินคุณภาพอัตโนมัติ (AQA)</h4>
+          <p>เข้าสู่ระบบเพื่อบริหารจัดการข้อมูล</p>
+        </div>
+      </div>
+      <div class="sys-item">
+        <div class="sys-icon cyan">🎓</div>
+        <div>
+          <h4>ระบบการอบรมผู้ประเมิน</h4>
+          <p>อบรมออนไลน์และติดตามผล</p>
+        </div>
+      </div>
+      <div class="sys-item">
+        <div class="sys-icon orange">📚</div>
+        <div>
+          <h4>ฐานข้อมูลงานวิจัย สมศ.</h4>
+          <p>ค้นหาและดาวน์โหลดผลงานวิจัย</p>
+        </div>
+      </div>
+    </div>
+    <a href="#" class="btn-primary mt-4">เข้าสู่ระบบ สมศ. →</a>
+  </div>
+  <div class="sys-image">
+    <img src="images/system-mockup.png" alt="System AQA" />
+  </div>
+</section>
+
+<section class="news container">
+  <div class="section-header">
+    <h2>ข่าวสารกิจกรรม</h2>
+  </div>
+  <div class="news-layout">
+    <article class="news-card main-news">
+      <div class="tag-float">ข่าวประชาสัมพันธ์</div>
+      <div class="img-wrapper">
+        <img src="images/news1.jpg" alt="News 1">
+      </div>
+      <div class="news-content">
+        <span class="date">5 พฤษภาคม 2569</span>
+        <h3>อบรมผู้ประเมินภายนอกรุ่นใหม่ พัฒนาแนวทางการประเมินคุณภาพ</h3>
+        <p>สมศ. จัดกิจกรรมอบรมเพื่อเสริมสร้างศักยภาพผู้ประเมินและมาตรฐานการศึกษาของประเทศ...</p>
+      </div>
+    </article>
+    <div class="sub-news-list">
+      <article class="news-card sub-news">
+        <div class="img-wrapper"><img src="images/news2.jpg" alt="News 2"></div>
+        <div class="news-content">
+          <span class="tag">กิจกรรม</span>
+          <span class="date">1 พฤษภาคม 2569</span>
+          <h3>ประชุมคณะกรรมการบริหารงานประกันคุณภาพการศึกษา</h3>
+        </div>
+      </article>
+      <article class="news-card sub-news">
+        <div class="img-wrapper"><img src="images/news3.jpg" alt="News 3"></div>
+        <div class="news-content">
+          <span class="tag">บทความ</span>
+          <span class="date">28 เมษายน 2569</span>
+          <h3>เผยแพร่บทความวิจัยด้านการประกันคุณภาพการศึกษา</h3>
+        </div>
+      </article>
+      <article class="news-card sub-news">
+        <div class="img-wrapper"><img src="images/news2.jpg" alt="News 4"></div>
+        <div class="news-content">
+          <span class="tag">กิจกรรม</span>
+          <span class="date">20 เมษายน 2569</span>
+          <h3>สมศ. ลงพื้นที่ตรวจเยี่ยมสถานศึกษา</h3>
+        </div>
+      </article>
+      <article class="news-card sub-news">
+        <div class="img-wrapper"><img src="images/news1.jpg" alt="News 5"></div>
+        <div class="news-content">
+          <span class="tag">ประกาศ</span>
+          <span class="date">15 เมษายน 2569</span>
+          <h3>สรุปผลการประเมินคุณภาพสถานศึกษาประจำปี 2568</h3>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <div class="container section-header">
+    <h2>ภาพกิจกรรม</h2>
+  </div>
+
+  <div class="gallery-marquee-container">
+    
+    <div class="gallery-track">
+      <div class="gallery-set">
+        <div class="gallery-item wide"><img src="images/gallery1.jpg" alt="Gallery"></div>
+        <div class="gallery-item"><img src="images/gallery2.jpg" alt="Gallery"></div>
+        <div class="gallery-item"><img src="images/gallery3.jpg" alt="Gallery"></div>
+        <div class="gallery-item wide"><img src="images/gallery4.jpg" alt="Gallery"></div>
+        <div class="gallery-item"><img src="images/gallery5.jpg" alt="Gallery"></div>
+      </div>
+      <div class="gallery-set">
+        <div class="gallery-item wide"><img src="images/gallery1.jpg" alt="Gallery"></div>
+        <div class="gallery-item"><img src="images/gallery2.jpg" alt="Gallery"></div>
+        <div class="gallery-item"><img src="images/gallery3.jpg" alt="Gallery"></div>
+        <div class="gallery-item wide"><img src="images/gallery4.jpg" alt="Gallery"></div>
+        <div class="gallery-item"><img src="images/gallery5.jpg" alt="Gallery"></div>
+      </div>
+    </div>
+
+    <div class="gallery-track track-slow">
+      <div class="gallery-set">
+        <div class="gallery-item"><img src="images/gallery6.jpg" alt="Gallery"></div>
+        <div class="gallery-item wide"><img src="images/gallery1.jpg" alt="Gallery"></div>
+        <div class="gallery-item"><img src="images/gallery2.jpg" alt="Gallery"></div>
+        <div class="gallery-item"><img src="images/gallery3.jpg" alt="Gallery"></div>
+        <div class="gallery-item wide"><img src="images/gallery4.jpg" alt="Gallery"></div>
+      </div>
+      <div class="gallery-set">
+        <div class="gallery-item"><img src="images/gallery6.jpg" alt="Gallery"></div>
+        <div class="gallery-item wide"><img src="images/gallery1.jpg" alt="Gallery"></div>
+        <div class="gallery-item"><img src="images/gallery2.jpg" alt="Gallery"></div>
+        <div class="gallery-item"><img src="images/gallery3.jpg" alt="Gallery"></div>
+        <div class="gallery-item wide"><img src="images/gallery4.jpg" alt="Gallery"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="multimedia">
+  <div class="container">
+    <div class="section-header flex-between">
+      <h2>สื่อมัลติมีเดีย</h2>
+      <a href="#" class="btn-primary small">ดูทั้งหมด →</a>
+    </div>
+
+    <div class="media-carousel" id="mediaCarousel">
+      
+      <div class="media-card">
+        <div class="media-img-wrapper">
+          <img src="images/media1.jpg" alt="สื่อมัลติมีเดีย 1">
+        </div>
+        <div class="media-info">
+          <span class="date">2 ธันวาคม 2026</span>
+          <h3>สำนักงานมาตรฐานการศึกษาแห่งชาติและการประเมินคุณภาพ (ONESQA) กล่าวถึง EP.12 เพื่อชี้แจงข้อสงสัยเกี่ยวกับกลุ่มการประเมิ...</h3>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="media-img-wrapper">
+          <img src="images/media2.jpg" alt="สื่อมัลติมีเดีย 2">
+        </div>
+        <div class="media-info">
+          <span class="date">2 ธันวาคม 2026</span>
+          <h3>สำนักงานมาตรฐานการศึกษาแห่งชาติและการประเมินคุณภาพ (ONESQA) กล่าวถึง EP.12 เพื่อชี้แจงข้อสงสัยเกี่ยวกับกลุ่มการประเมิ...</h3>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="media-img-wrapper">
+          <img src="images/media3.jpg" alt="สื่อมัลติมีเดีย 3">
+        </div>
+        <div class="media-info">
+          <span class="date">2 ธันวาคม 2026</span>
+          <h3>สำนักงานมาตรฐานการศึกษาแห่งชาติและการประเมินคุณภาพ (ONESQA) กล่าวถึง EP.12 เพื่อชี้แจงข้อสงสัยเกี่ยวกับกลุ่มการประเมิ...</h3>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="media-img-wrapper">
+          <img src="images/media4.jpg" alt="สื่อมัลติมีเดีย 4">
+        </div>
+        <div class="media-info">
+          <span class="date">1 ธันวาคม 2026</span>
+          <h3>สรุปผลการประชุมคณะกรรมการประเมินคุณภาพการศึกษาระดับชาติ ประจำปีงบประมาณ 2569...</h3>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="jobs container">
+  <div class="jobs-layout">
+    <div class="jobs-left">
+      <span class="tag text-red">ร่วมงานกับ สมศ.</span>
+      <h2>โอกาสในการทำงานกับ สมศ.<br>ร่วมสร้างคุณค่าให้สังคม</h2>
+      <img src="images/jobs.jpg" alt="Jobs" class="jobs-main-img">
+    </div>
+    <div class="jobs-right">
+      <p class="jobs-desc">ร่วมสร้างคุณค่าให้สังคม ด้วยการพัฒนาคุณภาพการศึกษาไทยอย่างยั่งยืน กับทีมงานผู้เชี่ยวชาญจาก สมศ.</p>
+      <a href="#" class="btn-primary mb-4">ดูตำแหน่งงาน →</a>
+      
+      <div class="job-list-items">
+        <div class="job-item">
+          <div>
+            <h4>ตำแหน่ง เจ้าหน้าที่วิเคราะห์นโยบายและแผน</h4>
+            <span class="date">ประกาศวันที่ 1 พฤษภาคม 2569</span>
+          </div>
+          <a href="#" class="arrow-btn">→</a>
+        </div>
+        <div class="job-item">
+          <div>
+            <h4>ตำแหน่ง นักวิชาการประเมินผล</h4>
+            <span class="date">ประกาศวันที่ 20 เมษายน 2569</span>
+          </div>
+          <a href="#" class="arrow-btn">→</a>
+        </div>
+        <div class="job-item">
+          <div>
+            <h4>ตำแหน่ง เจ้าหน้าที่เทคโนโลยีสารสนเทศ</h4>
+            <span class="date">ประกาศวันที่ 10 เมษายน 2569</span>
+          </div>
+          <a href="#" class="arrow-btn">→</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-col brand-col">
+      <div class="footer-logo-area">
+        <img src="images/logo-white.svg" alt="สมศ." class="footer-logo">
+      </div>
+      <p class="org-fullname">สำนักงานรับรองมาตรฐานและประเมินคุณภาพการศึกษา<br>(องค์การมหาชน)</p>
+      <p class="org-address">
+        อาคารพญาไทพลาซ่า ชั้น 24<br>
+        เลขที่ 128 ถนนพญาไท แขวงทุ่งพญาไท<br>
+        เขตราชเทวี กรุงเทพฯ 10400
+      </p>
+      <div class="org-contact-box">
+        <div class="contact-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          <span>โทรศัพท์ 0-2216-3955</span>
+        </div>
+        <div class="contact-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"></polyline><line x1="12" y1="12" x2="12" y2="21"></line><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path><polyline points="16 16 12 12 8 16"></polyline></svg>
+          <span>โทรสาร 0-2216-5044-6</span>
+        </div>
+        <div class="contact-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          <span>อีเมล: info@onesqa.or.th</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>เกี่ยวกับ สมศ.</h4>
+      <ul class="footer-links-list">
+        <li><a href="#">ประวัติความเป็นมา</a></li>
+        <li><a href="#">วิสัยทัศน์ / พันธกิจ / ค่านิยม</a></li>
+        <li><a href="#">โครงสร้างองค์กร</a></li>
+        <li><a href="#">คณะกรรมการ สมศ.</a></li>
+        <li><a href="#">ผู้บริหาร สมศ.</a></li>
+        <li><a href="#">พ.ร.บ. / กฎหมายที่เกี่ยวข้อง</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>การประเมินภายนอก</h4>
+      <ul class="footer-links-list">
+        <li><a href="#">การประเมินระดับการศึกษาปฐมวัย</a></li>
+        <li><a href="#">การประเมินระดับการศึกษาขั้นพื้นฐาน</a></li>
+        <li><a href="#">การประเมินระดับอาชีวศึกษา</a></li>
+        <li><a href="#">การประเมินระดับการศึกษานอกระบบฯ</a></li>
+        <li><a href="#">การประเมินระดับอุดมศึกษา</a></li>
+        <li><a href="#">คู่มือและแนวทางการประเมิน</a></li>
+        <li><a href="#">ทำเนียบผู้ประเมินภายนอก</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>ข่าวสารกิจกรรม</h4>
+      <ul class="footer-links-list">
+        <li><a href="#">ข่าวประชาสัมพันธ์</a></li>
+        <li><a href="#">ประกาศจัดซื้อจัดจ้าง</a></li>
+        <li><a href="#">ประกาศรับสมัครงาน</a></li>
+        <li><a href="#">ศูนย์ปฏิบัติการต่อต้านการทุจริต</a></li>
+        <li><a href="#">การจัดการเรื่องร้องเรียน</a></li>
+        <li><a href="#">นโยบายความเป็นส่วนตัว (PDPA)</a></li>
+        <li><a href="#">แผนปฏิบัติงานประจำปี</a></li>
+      </ul>
+      
+      <div class="social-block">
+        <h5>ติดตามเรา</h5>
+        <div class="social-links">
+          <a href="#" class="social-icon fb" title="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"></path></svg>
+          </a>
+          <a href="#" class="social-icon tw" title="Twitter">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.05c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"></path></svg>
+          </a>
+          <a href="#" class="social-icon yt" title="YouTube">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-flex">
+      <p>&copy; 2026 ONESQA | สำนักงานรับรองมาตรฐานและประเมินคุณภาพการศึกษา (องค์การมหาชน). All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">นโยบายคุ้มครองข้อมูลส่วนบุคคล</a>
+        <a href="#">นโยบายความมั่นคงปลอดภัย</a>
+        <a href="#">นโยบายการใช้งานเว็บไซต์</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
